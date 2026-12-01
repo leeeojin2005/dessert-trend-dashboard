@@ -14,7 +14,7 @@ sns.set_theme(style="whitegrid", font="Malgun Gothic", rc={"axes.unicode_minus":
 
 TODAY = pd.Timestamp("2026-10-31")
 COLORS = {"탕후루": "#e4572e", "마라탕": "#f3a712", "요아정": "#e88eb4", "모찌": "#5aa469"}
-
+KEY = {"탕후루": "tanghulu", "마라탕": "malatang", "요아정": "yoajung", "모찌": "mochi"}
 # ── 데이터 불러오기 ──
 df = pd.read_csv(ROOT / "data" / "stores_clean.csv", parse_dates=["open", "close"])
 df = df[df["sido"].isin(["서울특별시", "경기도", "인천광역시"])]
@@ -38,7 +38,7 @@ ax.set(title="개업에서 폐업하기까지의 기간",
        xlabel="개업 후 폐업까지 걸린 일수", ylabel="누적 비율 (폐업 매장 중)", xlim=(0, 2500))
 ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
 ax.get_legend().set_title("")
-save("graph07_폐업까지기간.png")
+save("g07_ecdf.png")
 
 # ── 8. 진입 시기별 1년 내 폐업률 (catplot) ──
 old = df[(df["open"] <= TODAY - pd.Timedelta(days=365)) & (df["item"] != "모찌")].copy()
@@ -52,7 +52,7 @@ g.set(title="진입 시기별 개업 1년 내 폐업률",
 for c in g.ax.containers:
     g.ax.bar_label(c, labels=[f"{v:.0%}" if v == v and v > 0 else "" for v in c.datavalues], padding=2)
 g.ax.get_legend().set_title("")
-save("graph08_진입시기폐업률.png")
+save("g08_stage.png")
 
 # ── 9. 지역별 개업 시기 (heatmap) ──
 df["region"] = df["sido"].str[:2] + " " + df["sigungu"]
@@ -69,7 +69,7 @@ for item, start in [("탕후루", 2023), ("마라탕", 2019), ("요아정", 2024
                      cbar_kws={"label": "그 지역 개업 중 비율", "format": PercentFormatter(1)})
     ax.set(title=f"{item}: 시군구별 반기 개업 비율 (매장 수 상위 20곳)",
            xlabel="개업 시기 (반기)", ylabel="")
-    save(f"graph09_지역별개업시기_{item}.png")
+    save(f"g09_region_{KEY[item]}.png")
 
 # ── 10. 1인 가구 비율 vs 매장 수 (regplot) ──
 k = pd.read_csv(ROOT / "raw" / "Kosis_single.csv", encoding="utf-8-sig")
@@ -87,4 +87,4 @@ for _, row in m.nlargest(5, "per10k").iterrows():
                 xytext=(5, 3), textcoords="offset points", fontsize=9)
 ax.set(title=f"시군구별 1인 가구 비율과 가구 1만 개당 매장 수 (r = {r:.2f})",
        xlabel="1인 가구 비율 (%, 2025년)", ylabel="가구 1만 개당 카피캣 매장 수")
-save("graph10_1인가구vs매장.png")
+save("g10_single.png")

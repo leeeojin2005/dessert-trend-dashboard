@@ -1,12 +1,3 @@
-"""
-그래프 1~3번 (seaborn)
-  1. 디저트별 검색량 추이 (lineplot)        - 키워드 공통 기준
-  2. 유행 생애 곡선 비교 (lineplot)         - 유행 시작 = 0개월로 맞춰서 겹치기
-  3. 월별 영업 매장 수 (lineplot)           - 아이템별 3장 + 전체 1장
-입력: raw/search_trend_all.json, data/monthly_counts.csv, data/trend_points.json
-출력: images/graph01~03_*.png
-"""
-
 import json
 from pathlib import Path
 
@@ -37,7 +28,7 @@ def save(name):
     plt.close("all")
     print("저장:", name)
 
-
+KEY = {"탕후루": "tanghulu", "마라탕": "malatang", "요아정": "yoajung", "모찌": "mochi"}
 # ── 데이터 ──
 trend = json.loads((ROOT / "raw" / "search_trend_all.json").read_text(encoding="utf-8"))
 search = pd.DataFrame(trend["data"])
@@ -63,7 +54,7 @@ for item in ORDER:
 ax.set(title="디저트별 검색 관심도 추이 (2016~2026)",
        xlabel="", ylabel="검색 관심도 (네 키워드 공통 기준, 최고 = 100)", ylim=(-3, 112))
 ax.get_legend().set_title("")
-save("graph01_검색량추이.png")
+save("g01_search.png")
 
 # ───────── 2. 유행 생애 곡선 비교 ─────────
 # 유행 시작을 0개월로 맞추고, 누적 개업 수를 최고점 대비 %로 → 모양만 비교
@@ -96,7 +87,7 @@ ax.set(title="유행 시작을 0개월로 맞춰 겹쳐 보면: 탕후루는 8�
        xlabel="유행 시작 후 경과 개월", ylabel="매장 수 (각 아이템 최고점 대비 %)",
        xlim=(-2, 90), ylim=(0, 112))
 ax.get_legend().set_title("")
-save("graph02_유행생애곡선.png")
+save("g02_lifecycle.png")
 
 # ───────── 2-b. 모찌 예측: 유행 시작 후 첫 3개월 개업 수 ─────────
 first3 = []
@@ -115,7 +106,7 @@ for c in ax.containers:
     ax.bar_label(c, fmt="%d곳", padding=3, fontsize=11)
 ax.set(title="유행 시작 후 첫 3개월 동안 문을 연 매장 수: 모찌는 탕후루보다 훨씬 완만하다",
        xlabel="", ylabel="첫 3개월 개업 수")
-save("graph11_모찌예측_첫3개월.png")
+save("g11_mochi_first3.png")
 print("\n[2-b] 첫 3개월 개업 수")
 print(f3.to_string(index=False))
 
@@ -126,7 +117,7 @@ ax = sns.lineplot(data=monthly, x="month_dt", y="operating", hue="item",
                   hue_order=ORDER, palette=COLORS, linewidth=2.2)
 ax.set(title="월별 영업 중인 카피캣 매장 수 (수도권)", xlabel="", ylabel="영업 중인 매장 수")
 ax.get_legend().set_title("")
-save("graph03_월별매장수.png")
+save("g03_stores.png")
 
 # (2) 아이템별 한 장씩 — 유행 시작·최고점·감퇴 표시
 for item in ORDER:
@@ -147,7 +138,7 @@ for item in ORDER:
                     bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=color, alpha=0.95))
     ax.set(title=f"{item} 월별 영업 매장 수 (최고 {p['peak_count']}곳 → 현재 {p['now_count']}곳)",
            xlabel="", ylabel="영업 중인 매장 수")
-    save(f"graph03_월별매장수_{item}.png")
+    save(f"g03_stores_{KEY[item]}.png")
 
 # ── 설명에 쓸 숫자 ──
 print("\n[1] 검색 최고 달과 공통 기준 크기")

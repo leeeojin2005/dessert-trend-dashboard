@@ -2015,11 +2015,11 @@
    "color": "#e88eb4",
    "label": "관심은 식고 매장은 유지",
    "is_ref": false,
-   "stores": 266,
+   "stores": 265,
    "closed": 28,
-   "close_rate": 10.5,
-   "avg_days": 699,
-   "median_days": 750,
+   "close_rate": 10.6,
+   "avg_days": 702,
+   "median_days": 751,
    "search_peak": "2024-08",
    "search_peak_value": 79.8,
    "search_now": 5.1,
@@ -2027,13 +2027,13 @@
    "peak": "2026-07",
    "peak_count": 294,
    "decline": null,
-   "now_count": 289,
+   "now_count": 288,
    "start_source": "매장 수",
    "lag_months": 23,
    "first3_opened": 23,
    "stage": {
     "초기": 260,
-    "성숙기": 6
+    "성숙기": 5
    },
    "series": [
     {
@@ -2941,8 +2941,8 @@
     },
     {
      "m": "2026-10",
-     "operating": 289,
-     "opened": 2,
+     "operating": 288,
+     "opened": 1,
      "closed": 3,
      "search": 5.08
     }
@@ -2953,25 +2953,25 @@
    "color": "#5aa469",
    "label": "이제 시작 (예측 대상)",
    "is_ref": false,
-   "stores": 16,
+   "stores": 14,
    "closed": 2,
-   "close_rate": 12.5,
-   "avg_days": 33,
-   "median_days": 30,
+   "close_rate": 14.3,
+   "avg_days": 29,
+   "median_days": 23,
    "search_peak": "2026-10",
    "search_peak_value": 2.3,
    "search_now": 2.3,
    "start": "2026-08",
    "peak": "2026-10",
-   "peak_count": 82,
+   "peak_count": 80,
    "decline": null,
-   "now_count": 82,
+   "now_count": 80,
    "start_source": "검색량",
    "lag_months": 0,
-   "first3_opened": 16,
+   "first3_opened": 14,
    "stage": {
     "성숙기": 9,
-    "초기": 7
+    "초기": 5
    },
    "series": [
     {
@@ -3865,21 +3865,21 @@
     },
     {
      "m": "2026-08",
-     "operating": 78,
-     "opened": 3,
+     "operating": 77,
+     "opened": 2,
      "closed": 2,
      "search": 1.05
     },
     {
      "m": "2026-09",
-     "operating": 79,
-     "opened": 4,
+     "operating": 77,
+     "opened": 3,
      "closed": 3,
      "search": 1.31
     },
     {
      "m": "2026-10",
-     "operating": 82,
+     "operating": 80,
      "opened": 9,
      "closed": 6,
      "search": 2.3
@@ -4016,15 +4016,7 @@
   ],
   "모찌": [
    {
-    "region": "경기 광명시",
-    "n": 2
-   },
-   {
     "region": "경기 안성시",
-    "n": 2
-   },
-   {
-    "region": "인천 연수구",
     "n": 2
    },
    {
@@ -4053,6 +4045,14 @@
    },
    {
     "region": "인천 서해구",
+    "n": 1
+   },
+   {
+    "region": "경기 성남시",
+    "n": 1
+   },
+   {
+    "region": "서울 종로구",
     "n": 1
    }
   ]
@@ -24129,15 +24129,6 @@
    "s": "초기"
   },
   {
-   "n": "티아모찌개촌",
-   "i": "mochi",
-   "r": "경기 광명시",
-   "o": "2026-08-21",
-   "c": null,
-   "d": 71,
-   "s": "초기"
-  },
-  {
    "n": "모찌이야기 안성스타필드점",
    "i": "mochi",
    "r": "경기 안성시",
@@ -24153,15 +24144,6 @@
    "o": "2026-09-07",
    "c": "2026-10-08",
    "d": 31,
-   "s": "초기"
-  },
-  {
-   "n": "상하목장(모찌댕)",
-   "i": "mochi",
-   "r": "인천 연수구",
-   "o": "2026-09-10",
-   "c": null,
-   "d": 51,
    "s": "초기"
   },
   {
@@ -26637,15 +26619,6 @@
    "o": "2026-10-06",
    "c": null,
    "d": 25,
-   "s": "성숙기"
-  },
-  {
-   "n": "카페요아정 요아트럭",
-   "i": "yoajung",
-   "r": "서울 마포구",
-   "o": "2026-10-21",
-   "c": null,
-   "d": 10,
    "s": "성숙기"
   },
   {
@@ -32795,7 +32768,7 @@
     100.0,
     99.66,
     98.64,
-    98.3
+    97.96
    ],
    "abs": [
     62,
@@ -32831,23 +32804,23 @@
     294,
     293,
     290,
-    289
+    288
    ]
   },
   "mochi": {
    "pct": [
-    95.12,
-    96.34,
+    96.25,
+    96.25,
     100.0
    ],
    "abs": [
-    78,
-    79,
-    82
+    77,
+    77,
+    80
    ]
   }
  },
- "total_stores": 3158,
+ "total_stores": 3155,
  "charts": [
   {
    "id": 1,
