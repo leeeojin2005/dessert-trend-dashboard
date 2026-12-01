@@ -74,14 +74,14 @@ for item, start in [("탕후루", 2023), ("마라탕", 2019), ("요아정", 2024
 # ── 10. 1인 가구 비율 vs 매장 수 (regplot) ──
 k = pd.read_csv(ROOT / "raw" / "Kosis_single.csv", encoding="utf-8-sig")
 k = k[k["시/군/구"] != "소계"].rename(columns={"시/도": "sido", "시/군/구": "sigungu"})
-cnt = df.groupby(["sido", "sigungu"]).size().rename("stores").reset_index()
+cnt = df[df["item"] != "마라탕"].groupby(["sido", "sigungu"]).size().rename("stores").reset_index()
 m = k.merge(cnt, on=["sido", "sigungu"], how="left").fillna({"stores": 0})
 m["per10k"] = m["stores"] / m["일반가구수"] * 10000
 r = m["1인가구비율(%)"].corr(m["per10k"])
 
 plt.figure(figsize=(9, 6))
 ax = sns.regplot(data=m, x="1인가구비율(%)", y="per10k",
-                 scatter_kws={"s": 45, "alpha": 0.7}, line_kws={"color": "#e4572e"})
+                 scatter_kws={"s": 45, "alpha": 0.7}, line_kws={"color": "#555"})
 for _, row in m.nlargest(5, "per10k").iterrows():
     ax.annotate(row["sigungu"], (row["1인가구비율(%)"], row["per10k"]),
                 xytext=(5, 3), textcoords="offset points", fontsize=9)
