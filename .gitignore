@@ -233,3 +233,5 @@ raw/general_parts/
 
 # 네이버 API 키도 올리지 않기
 naver_key*
+upload/
+original/
