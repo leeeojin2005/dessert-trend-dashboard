@@ -270,11 +270,17 @@ function drawGallery() {
 function drawConclusion() {
   const m = D.items["모찌"], t = D.items["탕후루"], ma = D.items["마라탕"], y = D.items["요아정"];
   $("conclusion").innerHTML = `
-    <p class="punch">모찌는 아직 '반짝 유행'의 속도를 보이지 않습니다.</p>
-    <p>유행이 시작된 뒤 첫 3개월 동안 문을 연 매장은 탕후루 ${t.first3_opened}곳, 마라탕 ${ma.first3_opened}곳,
-    요아정 ${y.first3_opened}곳인 데 비해 모찌는 <b>${m.first3_opened}곳</b>에 그쳤습니다.
-    검색 관심도 역시 마라탕 최고점의 ${Math.round(m.search_peak_value / ma.search_peak_value * 100)}% 수준입니다.</p>
-    <p>앞선 세 사례(디저트 2종 + 비교군 마라탕)에 비춰 보면 모찌가 갈 수 있는 길은 셋입니다.</p>
+    <p class="punch">관심은 반년이면 식는다. 매장의 수명은 확산 속도가 결정한다.</p>
+<p>세 유행 모두 시작 후 반년 안팎에 검색 관심이 정점을 찍었고, 지금은 정점 대비 90% 넘게 식었습니다.
+그러나 매장의 운명은 갈렸습니다. 8개월 만에 매장이 폭증한 탕후루는 폐업률 ${t.close_rate}%로 무너졌고,
+수년에 걸쳐 천천히 늘어난 요아정과 마라탕은 관심이 식은 뒤에도 매장이 유지되었습니다.</p>
+<p>모찌는 아직 '반짝 유행'의 속도를 보이지 않습니다.
+유행이 시작된 뒤 첫 3개월 동안 문을 연 매장은 탕후루 ${t.first3_opened}곳, 마라탕 ${ma.first3_opened}곳,
+요아정 ${y.first3_opened}곳인 데 비해 모찌는 <b>${m.first3_opened}곳</b>에 그쳤습니다.
+검색 관심도 역시 마라탕 최고점의 ${Math.round(m.search_peak_value / ma.search_peak_value * 100)}% 수준입니다.
+같은 패턴이라면 모찌의 관심은 <b>늦어도 2027년 초</b> 정점을 찍고 식겠지만,
+매장은 탕후루처럼 한꺼번에 무너지기보다 기존 메뉴로 남을 가능성이 큽니다.</p>
+<p>앞선 세 사례(디저트 2종 + 비교군 마라탕)에 비춰 보면 모찌가 갈 수 있는 길은 셋입니다.</p>
     <div class="verdict">
       <div style="border-color:${t.color}">
         <div class="h" style="color:${t.color}">① 탕후루 길</div>
