@@ -270,7 +270,7 @@ function drawGallery() {
 function drawConclusion() {
   const m = D.items["모찌"], t = D.items["탕후루"], ma = D.items["마라탕"], y = D.items["요아정"];
   $("conclusion").innerHTML = `
-    <<p class="punch">관심은 반년이면 식는다. 매장의 수명은 확산 속도가 결정한다.</p>
+    <p class="punch">관심은 반년이면 식는다. 매장의 수명은 확산 속도가 결정한다.</p>
 <p>세 유행 모두 반년 안팎에 검색 관심이 정점을 찍고 90% 넘게 식었지만, 매장이 8개월 만에 폭증한 탕후루만 무너졌습니다.
 모찌는 첫 3개월 개업이 <b>${m.first3_opened}곳</b>(탕후루 ${t.first3_opened}곳)으로 느려, 관심은 2027년 초쯤 식더라도 매장은 기존 메뉴로 남을 가능성이 큽니다.</p>
 <p>앞선 세 사례에 비춰 보면 모찌가 갈 수 있는 길은 셋입니다.</p>
